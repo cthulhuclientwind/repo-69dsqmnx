@@ -5,6 +5,21 @@ from typing import List
 Matrix = List[List[float]]
 
 
+def _validate_matrix(matrix: Matrix, name: str = "Matrix") -> None:
+    """Validate that a matrix is non-empty and rectangular.
+
+    Raises:
+        ValueError: If the matrix is empty or its rows have differing lengths.
+    """
+    if not matrix:
+        raise ValueError(f"{name} cannot be empty")
+    cols = len(matrix[0])
+    if any(len(row) != cols for row in matrix):
+        raise ValueError(
+            f"{name} must be rectangular (all rows must have the same length)"
+        )
+
+
 def create_zero_matrix(rows: int, cols: int) -> Matrix:
     """Create a matrix filled with zeros.
 
@@ -36,8 +51,8 @@ def matrix_add(a: Matrix, b: Matrix) -> Matrix:
     Raises:
         ValueError: If matrices have incompatible dimensions.
     """
-    if not a or not b:
-        raise ValueError("Matrices cannot be empty")
+    _validate_matrix(a, "Matrix a")
+    _validate_matrix(b, "Matrix b")
     if len(a) != len(b) or len(a[0]) != len(b[0]):
         raise ValueError("Matrices must have the same dimensions")
     return [[a[i][j] + b[i][j] for j in range(len(a[0]))] for i in range(len(a))]
@@ -49,8 +64,8 @@ def matrix_subtract(a: Matrix, b: Matrix) -> Matrix:
     Raises:
         ValueError: If matrices have incompatible dimensions.
     """
-    if not a or not b:
-        raise ValueError("Matrices cannot be empty")
+    _validate_matrix(a, "Matrix a")
+    _validate_matrix(b, "Matrix b")
     if len(a) != len(b) or len(a[0]) != len(b[0]):
         raise ValueError("Matrices must have the same dimensions")
     return [[a[i][j] - b[i][j] for j in range(len(a[0]))] for i in range(len(a))]
@@ -62,8 +77,8 @@ def matrix_multiply(a: Matrix, b: Matrix) -> Matrix:
     Raises:
         ValueError: If matrices have incompatible dimensions for multiplication.
     """
-    if not a or not b:
-        raise ValueError("Matrices cannot be empty")
+    _validate_matrix(a, "Matrix a")
+    _validate_matrix(b, "Matrix b")
     if len(a[0]) != len(b):
         raise ValueError(
             "Number of columns in first matrix must equal number of rows in second"
@@ -81,10 +96,9 @@ def scalar_multiply(matrix: Matrix, scalar: float) -> Matrix:
     """Multiply a matrix by a scalar.
 
     Raises:
-        ValueError: If matrix is empty.
+        ValueError: If matrix is empty or not rectangular.
     """
-    if not matrix:
-        raise ValueError("Matrix cannot be empty")
+    _validate_matrix(matrix)
     return [
         [matrix[i][j] * scalar for j in range(len(matrix[0]))]
         for i in range(len(matrix))
@@ -95,10 +109,9 @@ def transpose(matrix: Matrix) -> Matrix:
     """Return the transpose of a matrix.
 
     Raises:
-        ValueError: If matrix is empty.
+        ValueError: If matrix is empty or not rectangular.
     """
-    if not matrix:
-        raise ValueError("Matrix cannot be empty")
+    _validate_matrix(matrix)
     rows, cols = len(matrix), len(matrix[0])
     return [[matrix[i][j] for i in range(rows)] for j in range(cols)]
 
