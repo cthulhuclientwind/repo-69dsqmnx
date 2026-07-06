@@ -2,15 +2,23 @@
 
 from typing import List
 
+MAX_FACTORIAL_N = 1000
+MAX_FIBONACCI_N = 10000
+
 
 def factorial(n: int) -> int:
     """Return the factorial of n.
 
     Raises:
-        ValueError: If n is negative.
+        ValueError: If n is negative or exceeds MAX_FACTORIAL_N.
     """
     if n < 0:
         raise ValueError("Factorial is not defined for negative numbers")
+    if n > MAX_FACTORIAL_N:
+        raise ValueError(
+            f"Input too large (n={n}); maximum allowed is {MAX_FACTORIAL_N} "
+            f"to prevent resource exhaustion"
+        )
     if n == 0 or n == 1:
         return 1
     result = 1
@@ -51,10 +59,15 @@ def fibonacci(n: int) -> int:
     fib(0)=0, fib(1)=1, fib(2)=1, ...
 
     Raises:
-        ValueError: If n is negative.
+        ValueError: If n is negative or exceeds MAX_FIBONACCI_N.
     """
     if n < 0:
         raise ValueError("n must be non-negative")
+    if n > MAX_FIBONACCI_N:
+        raise ValueError(
+            f"Input too large (n={n}); maximum allowed is {MAX_FIBONACCI_N} "
+            f"to prevent resource exhaustion"
+        )
     if n <= 1:
         return n
     a, b = 0, 1

@@ -4,6 +4,8 @@ from typing import List
 
 Matrix = List[List[float]]
 
+MAX_DETERMINANT_SIZE = 12
+
 
 def _validate_matrix(matrix: Matrix, name: str = "Matrix") -> None:
     """Validate that a matrix is non-empty and rectangular.
@@ -119,14 +121,23 @@ def transpose(matrix: Matrix) -> Matrix:
 def determinant(matrix: Matrix) -> float:
     """Compute the determinant of a square matrix.
 
+    Uses cofactor expansion which is O(n!). For safety, matrix size is
+    limited to MAX_DETERMINANT_SIZE to prevent resource exhaustion.
+
     Raises:
-        ValueError: If matrix is not square or is empty.
+        ValueError: If matrix is not square, is empty, or exceeds size limit.
     """
     if not matrix:
         raise ValueError("Matrix cannot be empty")
     n = len(matrix)
     if any(len(row) != n for row in matrix):
         raise ValueError("Matrix must be square")
+    if n > MAX_DETERMINANT_SIZE:
+        raise ValueError(
+            f"Matrix too large ({n}x{n}); maximum allowed is "
+            f"{MAX_DETERMINANT_SIZE}x{MAX_DETERMINANT_SIZE} "
+            f"to prevent resource exhaustion (O(n!) algorithm)"
+        )
     if n == 1:
         return matrix[0][0]
     if n == 2:

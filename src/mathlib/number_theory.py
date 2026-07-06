@@ -3,6 +3,8 @@
 import math
 from typing import List, Tuple
 
+MAX_SIEVE_LIMIT = 10_000_000
+
 
 def is_prime(n: int) -> bool:
     """Check if a number is prime.
@@ -63,11 +65,19 @@ def lcm(a: int, b: int) -> int:
 
 
 def extended_gcd(a: int, b: int) -> Tuple[int, int, int]:
-    """Return (gcd, x, y) such that a*x + b*y = gcd(a, b)."""
-    if b == 0:
-        return a, 1, 0
-    g, x1, y1 = extended_gcd(b, a % b)
-    return g, y1, x1 - (a // b) * y1
+    """Return (gcd, x, y) such that a*x + b*y = gcd(a, b).
+
+    Uses an iterative implementation to avoid stack overflow on large inputs.
+    """
+    old_r, r = a, b
+    old_s, s = 1, 0
+    old_t, t = 0, 1
+    while r != 0:
+        quotient = old_r // r
+        old_r, r = r, old_r - quotient * r
+        old_s, s = s, old_s - quotient * s
+        old_t, t = t, old_t - quotient * t
+    return old_r, old_s, old_t
 
 
 def mod_inverse(a: int, m: int) -> int:
@@ -88,10 +98,15 @@ def sieve_of_eratosthenes(limit: int) -> List[int]:
     """Return all primes up to and including limit.
 
     Raises:
-        ValueError: If limit < 0.
+        ValueError: If limit < 0 or exceeds MAX_SIEVE_LIMIT.
     """
     if limit < 0:
         raise ValueError("Limit must be non-negative")
+    if limit > MAX_SIEVE_LIMIT:
+        raise ValueError(
+            f"Limit too large ({limit}); maximum allowed is {MAX_SIEVE_LIMIT} "
+            f"to prevent excessive memory allocation"
+        )
     if limit < 2:
         return []
     is_p = [True] * (limit + 1)
