@@ -20,6 +20,24 @@ def _validate_matrix(matrix: Matrix, name: str = "Matrix") -> None:
         )
 
 
+def _validate_square_matrix(matrix: Matrix, name: str = "Matrix") -> int:
+    """Validate that a matrix is non-empty and square. Returns size."""
+    if not matrix:
+        raise ValueError(f"{name} cannot be empty")
+    n = len(matrix)
+    if any(len(row) != n for row in matrix):
+        raise ValueError(f"{name} must be square")
+    return n
+
+
+def _validate_same_dimensions(a: Matrix, b: Matrix) -> None:
+    """Validate that two matrices are non-empty, rectangular, and same-sized."""
+    _validate_matrix(a, "Matrix a")
+    _validate_matrix(b, "Matrix b")
+    if len(a) != len(b) or len(a[0]) != len(b[0]):
+        raise ValueError("Matrices must have the same dimensions")
+
+
 def create_zero_matrix(rows: int, cols: int) -> Matrix:
     """Create a matrix filled with zeros.
 
@@ -51,10 +69,7 @@ def matrix_add(a: Matrix, b: Matrix) -> Matrix:
     Raises:
         ValueError: If matrices have incompatible dimensions.
     """
-    _validate_matrix(a, "Matrix a")
-    _validate_matrix(b, "Matrix b")
-    if len(a) != len(b) or len(a[0]) != len(b[0]):
-        raise ValueError("Matrices must have the same dimensions")
+    _validate_same_dimensions(a, b)
     return [[a[i][j] + b[i][j] for j in range(len(a[0]))] for i in range(len(a))]
 
 
@@ -64,10 +79,7 @@ def matrix_subtract(a: Matrix, b: Matrix) -> Matrix:
     Raises:
         ValueError: If matrices have incompatible dimensions.
     """
-    _validate_matrix(a, "Matrix a")
-    _validate_matrix(b, "Matrix b")
-    if len(a) != len(b) or len(a[0]) != len(b[0]):
-        raise ValueError("Matrices must have the same dimensions")
+    _validate_same_dimensions(a, b)
     return [[a[i][j] - b[i][j] for j in range(len(a[0]))] for i in range(len(a))]
 
 
@@ -122,11 +134,7 @@ def determinant(matrix: Matrix) -> float:
     Raises:
         ValueError: If matrix is not square or is empty.
     """
-    if not matrix:
-        raise ValueError("Matrix cannot be empty")
-    n = len(matrix)
-    if any(len(row) != n for row in matrix):
-        raise ValueError("Matrix must be square")
+    n = _validate_square_matrix(matrix)
     if n == 1:
         return matrix[0][0]
     if n == 2:
@@ -145,11 +153,7 @@ def trace(matrix: Matrix) -> float:
     Raises:
         ValueError: If matrix is not square or is empty.
     """
-    if not matrix:
-        raise ValueError("Matrix cannot be empty")
-    n = len(matrix)
-    if any(len(row) != n for row in matrix):
-        raise ValueError("Matrix must be square")
+    n = _validate_square_matrix(matrix)
     return sum(matrix[i][i] for i in range(n))
 
 
@@ -159,11 +163,7 @@ def matrix_power(matrix: Matrix, n: int) -> Matrix:
     Raises:
         ValueError: If matrix is not square, is empty, or n is negative.
     """
-    if not matrix:
-        raise ValueError("Matrix cannot be empty")
-    size = len(matrix)
-    if any(len(row) != size for row in matrix):
-        raise ValueError("Matrix must be square")
+    size = _validate_square_matrix(matrix)
     if n < 0:
         raise ValueError("Exponent must be non-negative")
     if n == 0:
