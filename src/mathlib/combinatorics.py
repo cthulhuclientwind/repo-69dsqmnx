@@ -2,6 +2,16 @@
 
 from typing import List
 
+from mathlib.validation import validate_non_negative_int
+
+
+def _validate_n_r(n: int, r: int) -> None:
+    """Validate n and r for permutation/combination functions."""
+    if n < 0 or r < 0:
+        raise ValueError("n and r must be non-negative")
+    if r > n:
+        raise ValueError("r cannot be greater than n")
+
 
 def factorial(n: int) -> int:
     """Return the factorial of n.
@@ -9,8 +19,7 @@ def factorial(n: int) -> int:
     Raises:
         ValueError: If n is negative.
     """
-    if n < 0:
-        raise ValueError("Factorial is not defined for negative numbers")
+    validate_non_negative_int(n, "Factorial argument")
     if n == 0 or n == 1:
         return 1
     result = 1
@@ -25,10 +34,7 @@ def permutations(n: int, r: int) -> int:
     Raises:
         ValueError: If n or r is negative, or r > n.
     """
-    if n < 0 or r < 0:
-        raise ValueError("n and r must be non-negative")
-    if r > n:
-        raise ValueError("r cannot be greater than n")
+    _validate_n_r(n, r)
     return factorial(n) // factorial(n - r)
 
 
@@ -38,10 +44,7 @@ def combinations(n: int, r: int) -> int:
     Raises:
         ValueError: If n or r is negative, or r > n.
     """
-    if n < 0 or r < 0:
-        raise ValueError("n and r must be non-negative")
-    if r > n:
-        raise ValueError("r cannot be greater than n")
+    _validate_n_r(n, r)
     return factorial(n) // (factorial(r) * factorial(n - r))
 
 
@@ -53,8 +56,7 @@ def fibonacci(n: int) -> int:
     Raises:
         ValueError: If n is negative.
     """
-    if n < 0:
-        raise ValueError("n must be non-negative")
+    validate_non_negative_int(n)
     if n <= 1:
         return n
     a, b = 0, 1
@@ -69,8 +71,7 @@ def catalan(n: int) -> int:
     Raises:
         ValueError: If n is negative.
     """
-    if n < 0:
-        raise ValueError("n must be non-negative")
+    validate_non_negative_int(n)
     return combinations(2 * n, n) // (n + 1)
 
 
@@ -80,8 +81,7 @@ def pascal_triangle_row(n: int) -> List[int]:
     Raises:
         ValueError: If n is negative.
     """
-    if n < 0:
-        raise ValueError("n must be non-negative")
+    validate_non_negative_int(n)
     return [combinations(n, k) for k in range(n + 1)]
 
 
@@ -104,8 +104,7 @@ def derangements(n: int) -> int:
     Raises:
         ValueError: If n is negative.
     """
-    if n < 0:
-        raise ValueError("n must be non-negative")
+    validate_non_negative_int(n)
     if n == 0:
         return 1
     if n == 1:

@@ -3,6 +3,8 @@
 import math
 from typing import List
 
+from mathlib.validation import validate_non_empty
+
 
 def mean(data: List[float]) -> float:
     """Return the arithmetic mean of a list of numbers.
@@ -10,8 +12,7 @@ def mean(data: List[float]) -> float:
     Raises:
         ValueError: If the list is empty.
     """
-    if not data:
-        raise ValueError("Cannot compute mean of empty list")
+    validate_non_empty(data, "mean")
     return sum(data) / len(data)
 
 
@@ -21,8 +22,7 @@ def median(data: List[float]) -> float:
     Raises:
         ValueError: If the list is empty.
     """
-    if not data:
-        raise ValueError("Cannot compute median of empty list")
+    validate_non_empty(data, "median")
     sorted_data = sorted(data)
     n = len(sorted_data)
     mid = n // 2
@@ -39,8 +39,7 @@ def mode(data: List[float]) -> float:
     Raises:
         ValueError: If the list is empty.
     """
-    if not data:
-        raise ValueError("Cannot compute mode of empty list")
+    validate_non_empty(data, "mode")
     counts: dict[float, int] = {}
     for value in data:
         counts[value] = counts.get(value, 0) + 1
@@ -60,8 +59,7 @@ def variance(data: List[float], population: bool = True) -> float:
         ValueError: If the list is empty or has fewer than 2 elements
             for sample variance.
     """
-    if not data:
-        raise ValueError("Cannot compute variance of empty list")
+    validate_non_empty(data, "variance")
     if not population and len(data) < 2:
         raise ValueError("Need at least 2 data points for sample variance")
     avg = mean(data)
@@ -94,8 +92,7 @@ def percentile(data: List[float], p: float) -> float:
     Raises:
         ValueError: If the list is empty or p is out of range.
     """
-    if not data:
-        raise ValueError("Cannot compute percentile of empty list")
+    validate_non_empty(data, "percentile")
     if p < 0 or p > 100:
         raise ValueError("Percentile must be between 0 and 100")
     sorted_data = sorted(data)

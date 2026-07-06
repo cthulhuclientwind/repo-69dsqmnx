@@ -3,6 +3,8 @@
 import math
 from typing import List, Tuple
 
+from mathlib.validation import validate_non_negative_int
+
 
 def is_prime(n: int) -> bool:
     """Check if a number is prime.
@@ -90,8 +92,7 @@ def sieve_of_eratosthenes(limit: int) -> List[int]:
     Raises:
         ValueError: If limit < 0.
     """
-    if limit < 0:
-        raise ValueError("Limit must be non-negative")
+    validate_non_negative_int(limit, "Limit")
     if limit < 2:
         return []
     is_p = [True] * (limit + 1)
@@ -132,13 +133,7 @@ def is_perfect_number(n: int) -> bool:
     """
     if n < 2:
         return False
-    divisor_sum = 1
-    for i in range(2, int(math.isqrt(n)) + 1):
-        if n % i == 0:
-            divisor_sum += i
-            if i != n // i:
-                divisor_sum += n // i
-    return divisor_sum == n
+    return sum_of_divisors(n) - n == n
 
 
 def digital_root(n: int) -> int:
@@ -150,8 +145,7 @@ def digital_root(n: int) -> int:
     Raises:
         ValueError: If n is negative.
     """
-    if n < 0:
-        raise ValueError("n must be non-negative")
+    validate_non_negative_int(n)
     if n == 0:
         return 0
     return 1 + (n - 1) % 9
