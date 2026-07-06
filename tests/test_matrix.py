@@ -60,6 +60,10 @@ class TestMatrixAdd:
         with pytest.raises(ValueError, match="same dimensions"):
             matrix_add([[1, 2]], [[1, 2], [3, 4]])
 
+    def test_jagged_raises(self):
+        with pytest.raises(ValueError, match="rectangular"):
+            matrix_add([[1, 2], [3]], [[1, 2], [3, 4]])
+
 
 class TestMatrixSubtract:
     def test_basic(self):
@@ -74,6 +78,10 @@ class TestMatrixSubtract:
     def test_incompatible_raises(self):
         with pytest.raises(ValueError, match="same dimensions"):
             matrix_subtract([[1, 2]], [[1, 2], [3, 4]])
+
+    def test_jagged_raises(self):
+        with pytest.raises(ValueError, match="rectangular"):
+            matrix_subtract([[1, 2], [3]], [[1, 2], [3, 4]])
 
 
 class TestMatrixMultiply:
@@ -95,6 +103,10 @@ class TestMatrixMultiply:
         with pytest.raises(ValueError, match="columns"):
             matrix_multiply([[1, 2]], [[1, 2]])
 
+    def test_jagged_raises(self):
+        with pytest.raises(ValueError, match="rectangular"):
+            matrix_multiply([[1, 2], [3]], [[1], [2]])
+
 
 class TestScalarMultiply:
     def test_basic(self):
@@ -109,6 +121,10 @@ class TestScalarMultiply:
         with pytest.raises(ValueError, match="empty"):
             scalar_multiply([], 2)
 
+    def test_jagged_raises(self):
+        with pytest.raises(ValueError, match="rectangular"):
+            scalar_multiply([[1, 2], [3]], 2)
+
 
 class TestTranspose:
     def test_square(self):
@@ -122,6 +138,10 @@ class TestTranspose:
     def test_empty_raises(self):
         with pytest.raises(ValueError, match="empty"):
             transpose([])
+
+    def test_jagged_raises(self):
+        with pytest.raises(ValueError, match="rectangular"):
+            transpose([[1, 2], [3]])
 
 
 class TestDeterminant:
